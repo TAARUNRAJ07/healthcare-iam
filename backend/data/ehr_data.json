@@ -1,0 +1,1269 @@
+{
+    "patients": [
+        {
+            "id": "P001",
+            "full_name": "Alice Johnson",
+            "dob": "1985-03-12",
+            "gender": "Female",
+            "blood_type": "A+",
+            "allergies": [
+                "Penicillin"
+            ],
+            "contact": "555-0101",
+            "assigned_doctor_id": "U001",
+            "assigned_nurse_ids": [
+                "U002"
+            ],
+            "department": "Cardiology",
+            "admission_date": "2024-01-15",
+            "status": "Admitted"
+        },
+        {
+            "id": "P002",
+            "full_name": "Bob Martinez",
+            "dob": "1970-07-22",
+            "gender": "Male",
+            "blood_type": "B-",
+            "allergies": [
+                "Sulfa"
+            ],
+            "contact": "555-0102",
+            "assigned_doctor_id": "U001",
+            "assigned_nurse_ids": [
+                "U002"
+            ],
+            "department": "Cardiology",
+            "admission_date": "2024-01-18",
+            "status": "Admitted"
+        },
+        {
+            "id": "P003",
+            "full_name": "Carol White",
+            "dob": "1992-11-05",
+            "gender": "Female",
+            "blood_type": "O+",
+            "allergies": [],
+            "contact": "555-0103",
+            "assigned_doctor_id": "U001",
+            "assigned_nurse_ids": [
+                "U002"
+            ],
+            "department": "Cardiology",
+            "admission_date": "2024-01-20",
+            "status": "Admitted"
+        },
+        {
+            "id": "P004",
+            "full_name": "David Kim",
+            "dob": "1965-04-30",
+            "gender": "Male",
+            "blood_type": "AB+",
+            "allergies": [
+                "Aspirin",
+                "Ibuprofen"
+            ],
+            "contact": "555-0104",
+            "assigned_doctor_id": "U001",
+            "assigned_nurse_ids": [
+                "U002"
+            ],
+            "department": "Neurology",
+            "admission_date": "2024-01-10",
+            "status": "Admitted"
+        },
+        {
+            "id": "P005",
+            "full_name": "John Doe",
+            "dob": "1988-09-14",
+            "gender": "Male",
+            "blood_type": "O-",
+            "allergies": [
+                "Latex"
+            ],
+            "contact": "555-0105",
+            "assigned_doctor_id": "U001",
+            "assigned_nurse_ids": [
+                "U002"
+            ],
+            "department": "General",
+            "admission_date": "2024-01-22",
+            "status": "Admitted"
+        },
+        {
+            "id": "P006",
+            "full_name": "Maria Garcia",
+            "dob": "1978-06-18",
+            "gender": "Female",
+            "blood_type": "A-",
+            "allergies": [
+                "Codeine"
+            ],
+            "contact": "555-0106",
+            "assigned_doctor_id": "U001",
+            "assigned_nurse_ids": [
+                "U002"
+            ],
+            "department": "Oncology",
+            "admission_date": "2024-01-08",
+            "status": "Admitted"
+        },
+        {
+            "id": "P007",
+            "full_name": "James Thompson",
+            "dob": "1955-12-01",
+            "gender": "Male",
+            "blood_type": "B+",
+            "allergies": [],
+            "contact": "555-0107",
+            "assigned_doctor_id": "U001",
+            "assigned_nurse_ids": [
+                "U002"
+            ],
+            "department": "Orthopedics",
+            "admission_date": "2024-01-25",
+            "status": "Admitted"
+        },
+        {
+            "id": "P008",
+            "full_name": "Sarah Patel",
+            "dob": "1990-02-28",
+            "gender": "Female",
+            "blood_type": "AB-",
+            "allergies": [
+                "Morphine"
+            ],
+            "contact": "555-0108",
+            "assigned_doctor_id": "U001",
+            "assigned_nurse_ids": [
+                "U002"
+            ],
+            "department": "Psychiatry",
+            "admission_date": "2024-01-12",
+            "status": "Admitted"
+        }
+    ],
+    "records": [
+        {
+            "id": "REC001",
+            "patient_id": "P001",
+            "doctor_id": "U001",
+            "date": "2024-01-16",
+            "chief_complaint": "Chest pain on exertion",
+            "diagnosis": "Stable angina pectoris",
+            "notes": "Patient reports substernal chest pain during moderate physical activity. Pain resolves with rest within 5 minutes. No pain at rest. Started on antianginal therapy.",
+            "is_psychiatric": false,
+            "vitals": {
+                "blood_pressure": "138/88",
+                "heart_rate": 78,
+                "temperature": 98.4,
+                "oxygen_sat": 97
+            },
+            "last_updated": "2024-01-20T10:30:00"
+        },
+        {
+            "id": "REC002",
+            "patient_id": "P002",
+            "doctor_id": "U001",
+            "date": "2024-01-19",
+            "chief_complaint": "Shortness of breath and leg swelling",
+            "diagnosis": "Congestive heart failure - NYHA Class II",
+            "notes": "Patient presents with progressive dyspnea on exertion and bilateral pedal edema. Chest X-ray shows mild cardiomegaly. Echocardiogram ordered. Started on diuretic therapy.",
+            "is_psychiatric": false,
+            "vitals": {
+                "blood_pressure": "150/95",
+                "heart_rate": 92,
+                "temperature": 98.6,
+                "oxygen_sat": 94
+            },
+            "last_updated": "2024-01-22T14:15:00"
+        },
+        {
+            "id": "REC003",
+            "patient_id": "P003",
+            "doctor_id": "U001",
+            "date": "2024-01-21",
+            "chief_complaint": "Heart palpitations and dizziness",
+            "diagnosis": "Supraventricular tachycardia",
+            "notes": "Patient reports episodes of rapid heartbeat lasting 10-20 minutes with associated lightheadedness. No syncope. 12-lead ECG shows normal sinus rhythm currently. Holter monitor ordered for 48 hours.",
+            "is_psychiatric": false,
+            "vitals": {
+                "blood_pressure": "118/72",
+                "heart_rate": 68,
+                "temperature": 98.5,
+                "oxygen_sat": 99
+            },
+            "last_updated": "2024-01-23T09:00:00"
+        },
+        {
+            "id": "REC004",
+            "patient_id": "P004",
+            "doctor_id": "U001",
+            "date": "2024-01-11",
+            "chief_complaint": "Persistent headaches and visual disturbance",
+            "diagnosis": "Migraine with aura",
+            "notes": "Patient describes recurrent unilateral throbbing headaches preceded by visual scotoma lasting 20-30 minutes. Frequency increased to 3 episodes per week. MRI brain ordered to rule out structural pathology. Started prophylactic therapy.",
+            "is_psychiatric": false,
+            "vitals": {
+                "blood_pressure": "128/82",
+                "heart_rate": 70,
+                "temperature": 98.6,
+                "oxygen_sat": 98
+            },
+            "last_updated": "2024-01-18T11:45:00"
+        },
+        {
+            "id": "REC005",
+            "patient_id": "P005",
+            "doctor_id": "U001",
+            "date": "2024-01-23",
+            "chief_complaint": "Fatigue and joint pain",
+            "diagnosis": "Iron deficiency anemia with mild osteoarthritis",
+            "notes": "Patient presents with progressive fatigue over 3 months and bilateral knee pain. Lab work reveals low hemoglobin and ferritin. Knee X-rays show mild degenerative changes. Started on iron supplementation and referred to rheumatology.",
+            "is_psychiatric": false,
+            "vitals": {
+                "blood_pressure": "110/70",
+                "heart_rate": 88,
+                "temperature": 98.2,
+                "oxygen_sat": 98
+            },
+            "last_updated": "2024-01-25T16:00:00"
+        },
+        {
+            "id": "REC006",
+            "patient_id": "P006",
+            "doctor_id": "U001",
+            "date": "2024-01-09",
+            "chief_complaint": "Unexplained weight loss and night sweats",
+            "diagnosis": "Non-Hodgkin lymphoma - Stage IIA",
+            "notes": "Patient reports 15 lb unintentional weight loss over 2 months with drenching night sweats. CT scan reveals enlarged mediastinal lymph nodes. Biopsy confirms diffuse large B-cell lymphoma. Oncology consultation initiated for chemotherapy planning.",
+            "is_psychiatric": false,
+            "vitals": {
+                "blood_pressure": "122/78",
+                "heart_rate": 80,
+                "temperature": 99.1,
+                "oxygen_sat": 97
+            },
+            "last_updated": "2024-01-15T13:30:00"
+        },
+        {
+            "id": "REC007",
+            "patient_id": "P007",
+            "doctor_id": "U001",
+            "date": "2024-01-26",
+            "chief_complaint": "Right hip pain after fall",
+            "diagnosis": "Right femoral neck fracture",
+            "notes": "68-year-old male presents after mechanical fall at home. Unable to bear weight on right leg. X-ray confirms displaced femoral neck fracture. Pre-operative workup initiated. Scheduled for hip arthroplasty.",
+            "is_psychiatric": false,
+            "vitals": {
+                "blood_pressure": "142/88",
+                "heart_rate": 90,
+                "temperature": 98.8,
+                "oxygen_sat": 96
+            },
+            "last_updated": "2024-01-27T08:15:00"
+        },
+        {
+            "id": "REC008",
+            "patient_id": "P008",
+            "doctor_id": "U001",
+            "date": "2024-01-13",
+            "chief_complaint": "Persistent low mood and insomnia",
+            "diagnosis": "Major depressive disorder - moderate severity",
+            "notes": "Patient reports depressed mood, anhedonia, insomnia, and difficulty concentrating for the past 6 weeks. PHQ-9 score: 16 (moderately severe). No active suicidal ideation. Started on SSRI therapy and referred for cognitive behavioral therapy. Weekly follow-up scheduled.",
+            "is_psychiatric": true,
+            "vitals": {
+                "blood_pressure": "116/74",
+                "heart_rate": 72,
+                "temperature": 98.6,
+                "oxygen_sat": 99
+            },
+            "last_updated": "2024-01-20T10:00:00"
+        }
+    ],
+    "prescriptions": [
+        {
+            "id": "RX001",
+            "patient_id": "P001",
+            "doctor_id": "U001",
+            "medication": "Metoprolol 50mg",
+            "dosage": "1 tablet twice daily",
+            "duration": "30 days",
+            "prescribed_date": "2024-01-16",
+            "status": "Active",
+            "refills_remaining": 3
+        },
+        {
+            "id": "RX002",
+            "patient_id": "P001",
+            "doctor_id": "U001",
+            "medication": "Nitroglycerin 0.4mg SL",
+            "dosage": "1 tablet sublingual as needed for chest pain",
+            "duration": "90 days",
+            "prescribed_date": "2024-01-16",
+            "status": "Active",
+            "refills_remaining": 2
+        },
+        {
+            "id": "RX003",
+            "patient_id": "P002",
+            "doctor_id": "U001",
+            "medication": "Furosemide 40mg",
+            "dosage": "1 tablet once daily in the morning",
+            "duration": "30 days",
+            "prescribed_date": "2024-01-19",
+            "status": "Active",
+            "refills_remaining": 2
+        },
+        {
+            "id": "RX004",
+            "patient_id": "P002",
+            "doctor_id": "U001",
+            "medication": "Lisinopril 10mg",
+            "dosage": "1 tablet once daily",
+            "duration": "30 days",
+            "prescribed_date": "2024-01-19",
+            "status": "Active",
+            "refills_remaining": 3
+        },
+        {
+            "id": "RX005",
+            "patient_id": "P003",
+            "doctor_id": "U001",
+            "medication": "Verapamil 120mg",
+            "dosage": "1 tablet three times daily",
+            "duration": "14 days",
+            "prescribed_date": "2024-01-21",
+            "status": "Active",
+            "refills_remaining": 1
+        },
+        {
+            "id": "RX006",
+            "patient_id": "P003",
+            "doctor_id": "U001",
+            "medication": "Lorazepam 0.5mg",
+            "dosage": "1 tablet as needed for anxiety (max 2/day)",
+            "duration": "7 days",
+            "prescribed_date": "2024-01-21",
+            "status": "Completed",
+            "refills_remaining": 0
+        },
+        {
+            "id": "RX007",
+            "patient_id": "P004",
+            "doctor_id": "U001",
+            "medication": "Topiramate 25mg",
+            "dosage": "1 tablet twice daily, titrate up weekly",
+            "duration": "60 days",
+            "prescribed_date": "2024-01-11",
+            "status": "Active",
+            "refills_remaining": 2
+        },
+        {
+            "id": "RX008",
+            "patient_id": "P004",
+            "doctor_id": "U001",
+            "medication": "Sumatriptan 50mg",
+            "dosage": "1 tablet at onset of migraine (max 2/day)",
+            "duration": "30 days",
+            "prescribed_date": "2024-01-11",
+            "status": "Active",
+            "refills_remaining": 3
+        },
+        {
+            "id": "RX009",
+            "patient_id": "P005",
+            "doctor_id": "U001",
+            "medication": "Ferrous Sulfate 325mg",
+            "dosage": "1 tablet once daily with vitamin C",
+            "duration": "90 days",
+            "prescribed_date": "2024-01-23",
+            "status": "Active",
+            "refills_remaining": 2
+        },
+        {
+            "id": "RX010",
+            "patient_id": "P005",
+            "doctor_id": "U001",
+            "medication": "Acetaminophen 500mg",
+            "dosage": "1-2 tablets every 6 hours as needed for pain",
+            "duration": "30 days",
+            "prescribed_date": "2024-01-23",
+            "status": "Active",
+            "refills_remaining": 1
+        },
+        {
+            "id": "RX011",
+            "patient_id": "P006",
+            "doctor_id": "U001",
+            "medication": "Ondansetron 4mg",
+            "dosage": "1 tablet three times daily before meals",
+            "duration": "14 days",
+            "prescribed_date": "2024-01-09",
+            "status": "Active",
+            "refills_remaining": 2
+        },
+        {
+            "id": "RX012",
+            "patient_id": "P006",
+            "doctor_id": "U001",
+            "medication": "Dexamethasone 4mg",
+            "dosage": "1 tablet once daily with food",
+            "duration": "7 days",
+            "prescribed_date": "2024-01-09",
+            "status": "Completed",
+            "refills_remaining": 0
+        },
+        {
+            "id": "RX013",
+            "patient_id": "P007",
+            "doctor_id": "U001",
+            "medication": "Enoxaparin 40mg",
+            "dosage": "1 injection subcutaneous once daily",
+            "duration": "14 days",
+            "prescribed_date": "2024-01-26",
+            "status": "Active",
+            "refills_remaining": 0
+        },
+        {
+            "id": "RX014",
+            "patient_id": "P007",
+            "doctor_id": "U001",
+            "medication": "Tramadol 50mg",
+            "dosage": "1 tablet every 6 hours as needed for pain",
+            "duration": "7 days",
+            "prescribed_date": "2024-01-26",
+            "status": "Active",
+            "refills_remaining": 0
+        },
+        {
+            "id": "RX015",
+            "patient_id": "P008",
+            "doctor_id": "U001",
+            "medication": "Sertraline 50mg",
+            "dosage": "1 tablet once daily in the morning",
+            "duration": "90 days",
+            "prescribed_date": "2024-01-13",
+            "status": "Active",
+            "refills_remaining": 3
+        },
+        {
+            "id": "RX016",
+            "patient_id": "P008",
+            "doctor_id": "U001",
+            "medication": "Trazodone 50mg",
+            "dosage": "1 tablet at bedtime as needed for insomnia",
+            "duration": "30 days",
+            "prescribed_date": "2024-01-13",
+            "status": "Active",
+            "refills_remaining": 2
+        }
+    ],
+    "lab_requests": [
+        {
+            "id": "LR001",
+            "patient_id": "P001",
+            "doctor_id": "U001",
+            "test_name": "Lipid Panel",
+            "urgency": "Routine",
+            "requested_date": "2024-01-16",
+            "status": "Completed",
+            "notes": "Baseline cardiovascular risk assessment"
+        },
+        {
+            "id": "LR002",
+            "patient_id": "P001",
+            "doctor_id": "U001",
+            "test_name": "Troponin I",
+            "urgency": "Urgent",
+            "requested_date": "2024-01-16",
+            "status": "Completed",
+            "notes": "Rule out acute myocardial infarction"
+        },
+        {
+            "id": "LR003",
+            "patient_id": "P002",
+            "doctor_id": "U001",
+            "test_name": "BNP (B-type Natriuretic Peptide)",
+            "urgency": "Urgent",
+            "requested_date": "2024-01-19",
+            "status": "Completed",
+            "notes": "Assess severity of heart failure"
+        },
+        {
+            "id": "LR004",
+            "patient_id": "P002",
+            "doctor_id": "U001",
+            "test_name": "Basic Metabolic Panel",
+            "urgency": "Routine",
+            "requested_date": "2024-01-19",
+            "status": "Completed",
+            "notes": "Monitor electrolytes before starting diuretics"
+        },
+        {
+            "id": "LR005",
+            "patient_id": "P003",
+            "doctor_id": "U001",
+            "test_name": "Thyroid Function Panel",
+            "urgency": "Routine",
+            "requested_date": "2024-01-21",
+            "status": "Completed",
+            "notes": "Rule out thyroid-related arrhythmia"
+        },
+        {
+            "id": "LR006",
+            "patient_id": "P004",
+            "doctor_id": "U001",
+            "test_name": "Complete Blood Count",
+            "urgency": "Routine",
+            "requested_date": "2024-01-11",
+            "status": "Completed",
+            "notes": "Baseline labs for migraine workup"
+        },
+        {
+            "id": "LR007",
+            "patient_id": "P005",
+            "doctor_id": "U001",
+            "test_name": "Complete Blood Count",
+            "urgency": "Routine",
+            "requested_date": "2024-01-23",
+            "status": "Completed",
+            "notes": "Evaluate for anemia - patient reports fatigue"
+        },
+        {
+            "id": "LR008",
+            "patient_id": "P005",
+            "doctor_id": "U001",
+            "test_name": "Iron Studies",
+            "urgency": "Routine",
+            "requested_date": "2024-01-23",
+            "status": "Completed",
+            "notes": "Confirm iron deficiency etiology"
+        },
+        {
+            "id": "LR009",
+            "patient_id": "P006",
+            "doctor_id": "U001",
+            "test_name": "LDH and Uric Acid",
+            "urgency": "Routine",
+            "requested_date": "2024-01-09",
+            "status": "Completed",
+            "notes": "Tumor marker monitoring for lymphoma"
+        },
+        {
+            "id": "LR010",
+            "patient_id": "P007",
+            "doctor_id": "U001",
+            "test_name": "Coagulation Panel",
+            "urgency": "STAT",
+            "requested_date": "2024-01-26",
+            "status": "Completed",
+            "notes": "Pre-operative coagulation assessment"
+        },
+        {
+            "id": "LR011",
+            "patient_id": "P007",
+            "doctor_id": "U001",
+            "test_name": "Type and Screen",
+            "urgency": "STAT",
+            "requested_date": "2024-01-26",
+            "status": "Pending",
+            "notes": "Blood bank preparation for surgery"
+        },
+        {
+            "id": "LR012",
+            "patient_id": "P008",
+            "doctor_id": "U001",
+            "test_name": "Thyroid Function Panel",
+            "urgency": "Routine",
+            "requested_date": "2024-01-13",
+            "status": "Completed",
+            "notes": "Rule out thyroid dysfunction as cause of depressive symptoms"
+        }
+    ],
+    "lab_reports": [
+        {
+            "id": "LREP001",
+            "request_id": "LR001",
+            "patient_id": "P001",
+            "lab_tech_id": "U003",
+            "test_name": "Lipid Panel",
+            "results": {
+                "Total Cholesterol": "242 mg/dL",
+                "LDL Cholesterol": "158 mg/dL",
+                "HDL Cholesterol": "38 mg/dL",
+                "Triglycerides": "230 mg/dL"
+            },
+            "reference_ranges": {
+                "Total Cholesterol": "<200 mg/dL",
+                "LDL Cholesterol": "<100 mg/dL",
+                "HDL Cholesterol": ">40 mg/dL",
+                "Triglycerides": "<150 mg/dL"
+            },
+            "interpretation": "Abnormal - review required",
+            "report_date": "2024-01-17",
+            "verified": true
+        },
+        {
+            "id": "LREP002",
+            "request_id": "LR002",
+            "patient_id": "P001",
+            "lab_tech_id": "U003",
+            "test_name": "Troponin I",
+            "results": {
+                "Troponin I": "0.02 ng/mL"
+            },
+            "reference_ranges": {
+                "Troponin I": "<0.04 ng/mL"
+            },
+            "interpretation": "Normal",
+            "report_date": "2024-01-16",
+            "verified": true
+        },
+        {
+            "id": "LREP003",
+            "request_id": "LR003",
+            "patient_id": "P002",
+            "lab_tech_id": "U003",
+            "test_name": "BNP (B-type Natriuretic Peptide)",
+            "results": {
+                "BNP": "485 pg/mL"
+            },
+            "reference_ranges": {
+                "BNP": "<100 pg/mL"
+            },
+            "interpretation": "Abnormal - review required",
+            "report_date": "2024-01-20",
+            "verified": true
+        },
+        {
+            "id": "LREP004",
+            "request_id": "LR004",
+            "patient_id": "P002",
+            "lab_tech_id": "U003",
+            "test_name": "Basic Metabolic Panel",
+            "results": {
+                "Sodium": "139 mEq/L",
+                "Potassium": "4.1 mEq/L",
+                "Chloride": "102 mEq/L",
+                "BUN": "22 mg/dL",
+                "Creatinine": "1.1 mg/dL",
+                "Glucose": "108 mg/dL"
+            },
+            "reference_ranges": {
+                "Sodium": "136-145 mEq/L",
+                "Potassium": "3.5-5.0 mEq/L",
+                "Chloride": "98-106 mEq/L",
+                "BUN": "7-20 mg/dL",
+                "Creatinine": "0.7-1.3 mg/dL",
+                "Glucose": "70-100 mg/dL"
+            },
+            "interpretation": "Abnormal - review required",
+            "report_date": "2024-01-20",
+            "verified": true
+        },
+        {
+            "id": "LREP005",
+            "request_id": "LR005",
+            "patient_id": "P003",
+            "lab_tech_id": "U003",
+            "test_name": "Thyroid Function Panel",
+            "results": {
+                "TSH": "2.1 mIU/L",
+                "Free T4": "1.2 ng/dL",
+                "Free T3": "3.1 pg/mL"
+            },
+            "reference_ranges": {
+                "TSH": "0.4-4.0 mIU/L",
+                "Free T4": "0.8-1.8 ng/dL",
+                "Free T3": "2.3-4.2 pg/mL"
+            },
+            "interpretation": "Normal",
+            "report_date": "2024-01-22",
+            "verified": true
+        },
+        {
+            "id": "LREP006",
+            "request_id": "LR006",
+            "patient_id": "P004",
+            "lab_tech_id": "U003",
+            "test_name": "Complete Blood Count",
+            "results": {
+                "WBC": "7.2 K/uL",
+                "RBC": "4.8 M/uL",
+                "Hemoglobin": "14.5 g/dL",
+                "Hematocrit": "43.2%",
+                "Platelets": "245 K/uL"
+            },
+            "reference_ranges": {
+                "WBC": "4.5-11.0 K/uL",
+                "RBC": "4.5-5.5 M/uL",
+                "Hemoglobin": "13.5-17.5 g/dL",
+                "Hematocrit": "38.8-50.0%",
+                "Platelets": "150-400 K/uL"
+            },
+            "interpretation": "Normal",
+            "report_date": "2024-01-12",
+            "verified": true
+        },
+        {
+            "id": "LREP007",
+            "request_id": "LR007",
+            "patient_id": "P005",
+            "lab_tech_id": "U003",
+            "test_name": "Complete Blood Count",
+            "results": {
+                "WBC": "6.8 K/uL",
+                "RBC": "3.9 M/uL",
+                "Hemoglobin": "10.2 g/dL",
+                "Hematocrit": "31.5%",
+                "Platelets": "310 K/uL",
+                "MCV": "72 fL"
+            },
+            "reference_ranges": {
+                "WBC": "4.5-11.0 K/uL",
+                "RBC": "4.5-5.5 M/uL",
+                "Hemoglobin": "13.5-17.5 g/dL",
+                "Hematocrit": "38.8-50.0%",
+                "Platelets": "150-400 K/uL",
+                "MCV": "80-100 fL"
+            },
+            "interpretation": "Abnormal - review required",
+            "report_date": "2024-01-24",
+            "verified": true
+        },
+        {
+            "id": "LREP008",
+            "request_id": "LR008",
+            "patient_id": "P005",
+            "lab_tech_id": "U003",
+            "test_name": "Iron Studies",
+            "results": {
+                "Serum Iron": "35 mcg/dL",
+                "TIBC": "450 mcg/dL",
+                "Ferritin": "8 ng/mL",
+                "Transferrin Saturation": "7.8%"
+            },
+            "reference_ranges": {
+                "Serum Iron": "60-170 mcg/dL",
+                "TIBC": "250-370 mcg/dL",
+                "Ferritin": "20-250 ng/mL",
+                "Transferrin Saturation": "20-50%"
+            },
+            "interpretation": "Abnormal - review required",
+            "report_date": "2024-01-24",
+            "verified": true
+        },
+        {
+            "id": "LREP009",
+            "request_id": "LR009",
+            "patient_id": "P006",
+            "lab_tech_id": "U003",
+            "test_name": "LDH and Uric Acid",
+            "results": {
+                "LDH": "380 U/L",
+                "Uric Acid": "8.2 mg/dL"
+            },
+            "reference_ranges": {
+                "LDH": "140-280 U/L",
+                "Uric Acid": "3.5-7.2 mg/dL"
+            },
+            "interpretation": "Abnormal - review required",
+            "report_date": "2024-01-10",
+            "verified": true
+        },
+        {
+            "id": "LREP010",
+            "request_id": "LR010",
+            "patient_id": "P007",
+            "lab_tech_id": "U003",
+            "test_name": "Coagulation Panel",
+            "results": {
+                "PT": "12.5 seconds",
+                "INR": "1.0",
+                "aPTT": "28 seconds"
+            },
+            "reference_ranges": {
+                "PT": "11-13.5 seconds",
+                "INR": "0.8-1.1",
+                "aPTT": "25-35 seconds"
+            },
+            "interpretation": "Normal",
+            "report_date": "2024-01-26",
+            "verified": true
+        },
+        {
+            "id": "LREP011",
+            "request_id": "LR012",
+            "patient_id": "P008",
+            "lab_tech_id": "U003",
+            "test_name": "Thyroid Function Panel",
+            "results": {
+                "TSH": "3.5 mIU/L",
+                "Free T4": "1.0 ng/dL",
+                "Free T3": "2.8 pg/mL"
+            },
+            "reference_ranges": {
+                "TSH": "0.4-4.0 mIU/L",
+                "Free T4": "0.8-1.8 ng/dL",
+                "Free T3": "2.3-4.2 pg/mL"
+            },
+            "interpretation": "Normal",
+            "report_date": "2024-01-14",
+            "verified": true
+        }
+    ],
+    "billing": [
+        {
+            "id": "BILL001",
+            "patient_id": "P001",
+            "total_amount": 4250.00,
+            "insurance_provider": "BlueCross",
+            "insurance_coverage_percent": 80,
+            "patient_due": 850.00,
+            "status": "Pending",
+            "invoice_date": "2024-01-20",
+            "items": [
+                {
+                    "description": "Hospital Room - Semi-Private (5 days)",
+                    "amount": 2500.00
+                },
+                {
+                    "description": "Cardiology Consultation",
+                    "amount": 450.00
+                },
+                {
+                    "description": "ECG and Stress Test",
+                    "amount": 800.00
+                },
+                {
+                    "description": "Medications",
+                    "amount": 500.00
+                }
+            ]
+        },
+        {
+            "id": "BILL002",
+            "patient_id": "P002",
+            "total_amount": 6800.00,
+            "insurance_provider": "Aetna",
+            "insurance_coverage_percent": 75,
+            "patient_due": 1700.00,
+            "status": "Pending",
+            "invoice_date": "2024-01-22",
+            "items": [
+                {
+                    "description": "Hospital Room - Semi-Private (4 days)",
+                    "amount": 2000.00
+                },
+                {
+                    "description": "Cardiology Consultation",
+                    "amount": 450.00
+                },
+                {
+                    "description": "Echocardiogram",
+                    "amount": 1200.00
+                },
+                {
+                    "description": "Chest X-Ray",
+                    "amount": 350.00
+                },
+                {
+                    "description": "Lab Work",
+                    "amount": 600.00
+                },
+                {
+                    "description": "Medications",
+                    "amount": 2200.00
+                }
+            ]
+        },
+        {
+            "id": "BILL003",
+            "patient_id": "P003",
+            "total_amount": 3100.00,
+            "insurance_provider": "United",
+            "insurance_coverage_percent": 85,
+            "patient_due": 465.00,
+            "status": "Paid",
+            "invoice_date": "2024-01-23",
+            "items": [
+                {
+                    "description": "Hospital Room - Semi-Private (3 days)",
+                    "amount": 1500.00
+                },
+                {
+                    "description": "Cardiology Consultation",
+                    "amount": 450.00
+                },
+                {
+                    "description": "Holter Monitor (48hr)",
+                    "amount": 650.00
+                },
+                {
+                    "description": "Lab Work",
+                    "amount": 300.00
+                },
+                {
+                    "description": "Medications",
+                    "amount": 200.00
+                }
+            ]
+        },
+        {
+            "id": "BILL004",
+            "patient_id": "P004",
+            "total_amount": 5200.00,
+            "insurance_provider": "BlueCross",
+            "insurance_coverage_percent": 80,
+            "patient_due": 1040.00,
+            "status": "Overdue",
+            "invoice_date": "2024-01-15",
+            "items": [
+                {
+                    "description": "Hospital Room - Private (5 days)",
+                    "amount": 3000.00
+                },
+                {
+                    "description": "Neurology Consultation",
+                    "amount": 500.00
+                },
+                {
+                    "description": "MRI Brain with Contrast",
+                    "amount": 1200.00
+                },
+                {
+                    "description": "Lab Work",
+                    "amount": 250.00
+                },
+                {
+                    "description": "Medications",
+                    "amount": 250.00
+                }
+            ]
+        },
+        {
+            "id": "BILL005",
+            "patient_id": "P005",
+            "total_amount": 2800.00,
+            "insurance_provider": "Self-Pay",
+            "insurance_coverage_percent": 0,
+            "patient_due": 2800.00,
+            "status": "Pending",
+            "invoice_date": "2024-01-25",
+            "items": [
+                {
+                    "description": "Hospital Room - Semi-Private (3 days)",
+                    "amount": 1500.00
+                },
+                {
+                    "description": "General Medicine Consultation",
+                    "amount": 350.00
+                },
+                {
+                    "description": "Lab Work (CBC, Iron Panel)",
+                    "amount": 450.00
+                },
+                {
+                    "description": "Knee X-Rays (Bilateral)",
+                    "amount": 300.00
+                },
+                {
+                    "description": "Medications",
+                    "amount": 200.00
+                }
+            ]
+        },
+        {
+            "id": "BILL006",
+            "patient_id": "P006",
+            "total_amount": 12500.00,
+            "insurance_provider": "Aetna",
+            "insurance_coverage_percent": 90,
+            "patient_due": 1250.00,
+            "status": "Pending",
+            "invoice_date": "2024-01-15",
+            "items": [
+                {
+                    "description": "Hospital Room - Private (7 days)",
+                    "amount": 4200.00
+                },
+                {
+                    "description": "Oncology Consultation",
+                    "amount": 600.00
+                },
+                {
+                    "description": "CT Scan with Contrast",
+                    "amount": 1500.00
+                },
+                {
+                    "description": "Lymph Node Biopsy",
+                    "amount": 3200.00
+                },
+                {
+                    "description": "Pathology Analysis",
+                    "amount": 1800.00
+                },
+                {
+                    "description": "Medications",
+                    "amount": 1200.00
+                }
+            ]
+        },
+        {
+            "id": "BILL007",
+            "patient_id": "P007",
+            "total_amount": 28500.00,
+            "insurance_provider": "United",
+            "insurance_coverage_percent": 80,
+            "patient_due": 5700.00,
+            "status": "Pending",
+            "invoice_date": "2024-01-27",
+            "items": [
+                {
+                    "description": "Hospital Room - Semi-Private (3 days)",
+                    "amount": 1500.00
+                },
+                {
+                    "description": "Orthopedic Consultation",
+                    "amount": 500.00
+                },
+                {
+                    "description": "Hip Arthroplasty - Surgery",
+                    "amount": 22000.00
+                },
+                {
+                    "description": "Anesthesia Services",
+                    "amount": 2500.00
+                },
+                {
+                    "description": "Lab Work and Blood Bank",
+                    "amount": 800.00
+                },
+                {
+                    "description": "Medications",
+                    "amount": 1200.00
+                }
+            ]
+        },
+        {
+            "id": "BILL008",
+            "patient_id": "P008",
+            "total_amount": 3600.00,
+            "insurance_provider": "BlueCross",
+            "insurance_coverage_percent": 70,
+            "patient_due": 1080.00,
+            "status": "Paid",
+            "invoice_date": "2024-01-20",
+            "items": [
+                {
+                    "description": "Hospital Room - Private (8 days)",
+                    "amount": 2400.00
+                },
+                {
+                    "description": "Psychiatric Consultation",
+                    "amount": 550.00
+                },
+                {
+                    "description": "Lab Work",
+                    "amount": 300.00
+                },
+                {
+                    "description": "Medications",
+                    "amount": 350.00
+                }
+            ]
+        }
+    ],
+    "appointments": [
+        {
+            "id": "APT001",
+            "patient_id": "P001",
+            "doctor_id": "U001",
+            "date": "2024-02-15",
+            "time": "10:00 AM",
+            "type": "Follow-up",
+            "status": "Scheduled",
+            "notes": "Review lipid panel results and adjust medication"
+        },
+        {
+            "id": "APT002",
+            "patient_id": "P002",
+            "doctor_id": "U001",
+            "date": "2024-02-12",
+            "time": "2:00 PM",
+            "type": "Follow-up",
+            "status": "Scheduled",
+            "notes": "Post-discharge heart failure management review"
+        },
+        {
+            "id": "APT003",
+            "patient_id": "P003",
+            "doctor_id": "U001",
+            "date": "2024-02-08",
+            "time": "9:30 AM",
+            "type": "Consultation",
+            "status": "Scheduled",
+            "notes": "Holter monitor results review"
+        },
+        {
+            "id": "APT004",
+            "patient_id": "P004",
+            "doctor_id": "U001",
+            "date": "2024-02-05",
+            "time": "11:00 AM",
+            "type": "Follow-up",
+            "status": "Completed",
+            "notes": "MRI results discussion and treatment plan adjustment"
+        },
+        {
+            "id": "APT005",
+            "patient_id": "P005",
+            "doctor_id": "U001",
+            "date": "2024-02-20",
+            "time": "3:00 PM",
+            "type": "Follow-up",
+            "status": "Scheduled",
+            "notes": "Recheck hemoglobin after iron supplementation"
+        },
+        {
+            "id": "APT006",
+            "patient_id": "P006",
+            "doctor_id": "U001",
+            "date": "2024-02-10",
+            "time": "10:30 AM",
+            "type": "Procedure",
+            "status": "Scheduled",
+            "notes": "First cycle chemotherapy initiation"
+        },
+        {
+            "id": "APT007",
+            "patient_id": "P007",
+            "doctor_id": "U001",
+            "date": "2024-02-28",
+            "time": "9:00 AM",
+            "type": "Follow-up",
+            "status": "Scheduled",
+            "notes": "Post-operative hip arthroplasty check, X-ray review"
+        },
+        {
+            "id": "APT008",
+            "patient_id": "P008",
+            "doctor_id": "U001",
+            "date": "2024-02-06",
+            "time": "1:00 PM",
+            "type": "Follow-up",
+            "status": "Scheduled",
+            "notes": "SSRI efficacy evaluation and therapy progress review"
+        },
+        {
+            "id": "APT009",
+            "patient_id": "P001",
+            "doctor_id": "U001",
+            "date": "2024-03-15",
+            "time": "10:00 AM",
+            "type": "Procedure",
+            "status": "Scheduled",
+            "notes": "Repeat stress test to evaluate treatment response"
+        },
+        {
+            "id": "APT010",
+            "patient_id": "P005",
+            "doctor_id": "U001",
+            "date": "2024-03-20",
+            "time": "2:30 PM",
+            "type": "Consultation",
+            "status": "Scheduled",
+            "notes": "Rheumatology referral follow-up for joint pain"
+        }
+    ],
+    "demographics": [
+        {
+            "patient_id": "P001",
+            "full_name": "Alice Johnson",
+            "dob": "1985-03-12",
+            "gender": "Female",
+            "contact": "555-0101",
+            "address": "123 Oak Street, Springfield, IL 62704",
+            "emergency_contact": "Robert Johnson (Husband) - 555-0201",
+            "insurance_provider": "BlueCross",
+            "insurance_id": "BCX-448812"
+        },
+        {
+            "patient_id": "P002",
+            "full_name": "Bob Martinez",
+            "dob": "1970-07-22",
+            "gender": "Male",
+            "contact": "555-0102",
+            "address": "456 Elm Avenue, Springfield, IL 62704",
+            "emergency_contact": "Linda Martinez (Wife) - 555-0202",
+            "insurance_provider": "Aetna",
+            "insurance_id": "AET-992034"
+        },
+        {
+            "patient_id": "P003",
+            "full_name": "Carol White",
+            "dob": "1992-11-05",
+            "gender": "Female",
+            "contact": "555-0103",
+            "address": "789 Pine Road, Springfield, IL 62704",
+            "emergency_contact": "Tom White (Father) - 555-0203",
+            "insurance_provider": "United",
+            "insurance_id": "UHC-337521"
+        },
+        {
+            "patient_id": "P004",
+            "full_name": "David Kim",
+            "dob": "1965-04-30",
+            "gender": "Male",
+            "contact": "555-0104",
+            "address": "321 Maple Drive, Springfield, IL 62704",
+            "emergency_contact": "Susan Kim (Wife) - 555-0204",
+            "insurance_provider": "BlueCross",
+            "insurance_id": "BCX-556743"
+        },
+        {
+            "patient_id": "P005",
+            "full_name": "John Doe",
+            "dob": "1988-09-14",
+            "gender": "Male",
+            "contact": "555-0105",
+            "address": "654 Birch Lane, Springfield, IL 62704",
+            "emergency_contact": "Jane Doe (Wife) - 555-0205",
+            "insurance_provider": "Self-Pay",
+            "insurance_id": "N/A"
+        },
+        {
+            "patient_id": "P006",
+            "full_name": "Maria Garcia",
+            "dob": "1978-06-18",
+            "gender": "Female",
+            "contact": "555-0106",
+            "address": "987 Cedar Court, Springfield, IL 62704",
+            "emergency_contact": "Carlos Garcia (Husband) - 555-0206",
+            "insurance_provider": "Aetna",
+            "insurance_id": "AET-118456"
+        },
+        {
+            "patient_id": "P007",
+            "full_name": "James Thompson",
+            "dob": "1955-12-01",
+            "gender": "Male",
+            "contact": "555-0107",
+            "address": "147 Walnut Street, Springfield, IL 62704",
+            "emergency_contact": "Mary Thompson (Daughter) - 555-0207",
+            "insurance_provider": "United",
+            "insurance_id": "UHC-664890"
+        },
+        {
+            "patient_id": "P008",
+            "full_name": "Sarah Patel",
+            "dob": "1990-02-28",
+            "gender": "Female",
+            "contact": "555-0108",
+            "address": "258 Spruce Way, Springfield, IL 62704",
+            "emergency_contact": "Ravi Patel (Brother) - 555-0208",
+            "insurance_provider": "BlueCross",
+            "insurance_id": "BCX-773201"
+        }
+    ]
+}

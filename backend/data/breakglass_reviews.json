@@ -1,0 +1,17 @@
+[
+  {
+    "review_id": "32ec8590-190a-460f-a923-6789b6f4da1d",
+    "user_id": "U001",
+    "username": "dr.chen",
+    "role": "doctor",
+    "department": "Cardiology",
+    "justification": "Patient P001 coding emergency, need immediate access to full records",
+    "activated_at": "2026-03-01T06:22:58.383578Z",
+    "expires_at": "2026-03-01T06:37:58.383578Z",
+    "ip_address": "127.0.0.1",
+    "review_status": "PENDING",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_notes": null
+  }
+]

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureHealth IAM | The Trust Architecture</title>
+    <link rel="stylesheet" href="design-system.css">
+    <style>
+        /* Inline Intersection Observer animations and smooth scrolling padding */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #features,
+        #roles,
+        #architecture {
+            scroll-margin-top: 80px;
+        }
+
+        .nav-scrolled {
+            background: rgba(5, 10, 20, 0.92) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        /* Spline integration */
+        #spline-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Dark overlay over spline */
+        #dark-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(to bottom,
+                    rgba(5, 10, 20, 0.45) 0%,
+                    rgba(5, 10, 20, 0.25) 40%,
+                    rgba(5, 10, 20, 0.55) 100%);
+        }
+
+        #content-layer {
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
+        }
+
+        /* Hero Text Gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, #3D7EFF 0%, #7BAEFF 50%, #2DD4BF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+    </style>
+</head>
+
+<body class="bg-mesh">
+
+    <!-- LAYER 1: Spline 3D Background -->
+    <div id="spline-bg">
+        <iframe src='https://my.spline.design/core7-7xOmGCT8aqIN2aObL0BLSljS/' frameborder='0' width='100%'
+            height='100%' style="display:block;"></iframe>
+    </div>
+
+    <!-- LAYER 2: Dark Overlay -->
+    <div id="dark-overlay"></div>
+
+    <!-- LAYER 3: Main Content -->
+    <div id="content-layer">
+
+        <!-- NAVIGATION BAR -->
+        <nav id="main-nav"
+            style="position:fixed; top:0; left:0; right:0; height:64px; background:rgba(5,10,20,0.70); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:space-between; padding:0 24px; transition:all 0.3s ease; z-index:100;">
+            <div class="flex items-center gap-2">
+                <!-- Hexagon SVG -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)"
+                    stroke-width="1.5">
+                    <polygon points="12 2 22 7.5 22 18.5 12 24 2 18.5 2 7.5"></polygon>
+                    <circle cx="12" cy="13" r="1.5" fill="var(--accent-primary)"></circle>
+                </svg>
+                <div class="flex-col">
+                    <span class="text-primary font-display font-700"
+                        style="font-size:1rem; letter-spacing:-0.02em;">SecureHealth</span>
+                    <span class="text-muted uppercase font-600" style="font-size:0.65rem; margin-top:-2px;">IAM
+                        Platform</span>
+                </div>
+            </div>
+
+            <div class="flex items-center" style="gap:32px;">
+                <a href="#features" class="text-secondary"
+                    style="font-size:0.85rem; text-decoration:none; transition:color 0.2s;">Platform</a>
+                <a href="#architecture" class="text-secondary"
+                    style="font-size:0.85rem; text-decoration:none; transition:color 0.2s;">Security</a>
+                <a href="#roles" class="text-secondary"
+                    style="font-size:0.85rem; text-decoration:none; transition:color 0.2s;">Roles</a>
+
+                <div style="width:1px; height:20px; background:rgba(255,255,255,0.10);"></div>
+
+                <a href="auth.html" class="btn btn-primary btn-sm">Access Portal &rarr;</a>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <header
+            style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding-top:64px; text-align:center;">
+            <div style="max-width:680px; margin:0 auto; padding:0 24px;">
+
+                <div class="badge badge-success animate-fadeup m-0 mb-6">
+                    <span class="status-dot online"></span>
+                    All Systems Operational
+                </div>
+
+                <h1 class="font-display font-700 text-primary animate-fadeup delay-1 m-0"
+                    style="font-size:clamp(2.8rem, 6vw, 4.2rem); letter-spacing:-0.03em; line-height:1.1; margin-bottom:16px;">
+                    The Trust <br>
+                    <span class="hero-gradient">Architecture</span><br>
+                    Healthcare Demands
+                </h1>
+
+                <p class="text-secondary animate-fadeup delay-2 m-0"
+                    style="font-size:1.05rem; max-width:520px; margin:0 auto 32px auto; line-height:1.7;">
+                    Identity-hardened. Context-aware. Audit-intelligent. A layered IAM
+                    system built for environments where every access decision matters.
+                </p>
+
+                <div class="flex justify-center flex-wrap gap-4 animate-fadeup delay-3 m-0" style="margin-bottom:32px;">
+                    <a href="auth.html" class="btn btn-primary btn-lg">Enter Platform &rarr;</a>
+                    <a href="#architecture" class="btn btn-ghost btn-lg">View Architecture</a>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 animate-fadeup delay-4 m-0 text-muted uppercase font-600"
+                    style="font-size:0.78rem; letter-spacing:0.06em;">
+                    <span>HIPAA Compliant</span>
+                    <span>&middot;</span>
+                    <span>MFA Protected</span>
+                    <span>&middot;</span>
+                    <span>Audit Logged</span>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- FEATURES SECTION -->
+        <section id="features" style="padding:120px 24px; max-width:1100px; margin:0 auto;">
+            <div class="text-xs uppercase text-muted font-600" style="letter-spacing:0.12em;">&mdash; Security
+                Architecture</div>
+            <h2 class="font-display font-700 text-primary mt-2" style="font-size:2.2rem; margin-bottom:12px;">Six Layers
+                of Protection</h2>
+            <p class="text-secondary" style="max-width:480px; line-height:1.65; margin-bottom:48px;">
+                Built on the principle that a single access failure can compromise
+                an entire patient trust chain.
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
+
+                <div class="card animate-on-scroll">
+                    <div style="font-size:2rem; margin-bottom:12px;">&#x1FAAA;</div>
+                    <h3 class="font-display font-700 text-primary m-0 mb-2" style="font-size:1rem;">Identity Layer</h3>
+                    <p class="text-secondary m-0" style="font-size:0.85rem; line-height:1.65;">Phishing-resistant MFA.
+                        Short-lived JWT tokens. Continuous session validation with device binding.</p>
+                </div>
+
+                <div class="card animate-on-scroll">
+                    <div style="font-size:2rem; margin-bottom:12px;">&#x1F6E1;</div>
+                    <h3 class="font-display font-700 text-primary m-0 mb-2" style="font-size:1rem;">RBAC Engine</h3>
+                    <p class="text-secondary m-0" style="font-size:0.85rem; line-height:1.65;">Least-privilege roles.
+                        20+ granular permissions. Two-gate enforcement: permission check + data scoping.</p>
+                </div>
+
+                <div class="card animate-on-scroll">
+                    <div style="font-size:2rem; margin-bottom:12px;">&#x23F1;</div>
+                    <h3 class="font-display font-700 text-primary m-0 mb-2" style="font-size:1rem;">ABAC Context</h3>
+                    <p class="text-secondary m-0" style="font-size:0.85rem; line-height:1.65;">Shift-hour enforcement.
+                        Patient relationship checks. Department isolation. Context-aware decisions.</p>
+                </div>
+
+                <div class="card animate-on-scroll">
+                    <div style="font-size:2rem; margin-bottom:12px;">&#x26A0;</div>
+                    <h3 class="font-display font-700 text-primary m-0 mb-2" style="font-size:1rem;">Risk Gateway</h3>
+                    <p class="text-secondary m-0" style="font-size:0.85rem; line-height:1.65;">5-level action
+                        classification. Step-up authentication for HIGH+ risk actions. Justification logging.</p>
+                </div>
+
+                <div class="card animate-on-scroll">
+                    <div style="font-size:2rem; margin-bottom:12px;">&#x1F513;</div>
+                    <h3 class="font-display font-700 text-primary m-0 mb-2" style="font-size:1rem;">Break-Glass</h3>
+                    <p class="text-secondary m-0" style="font-size:0.85rem; line-height:1.65;">Justified emergency
+                        access. Step-up OTP. 15-minute auto-expiry. Mandatory compliance review queue.</p>
+                </div>
+
+                <div class="card animate-on-scroll">
+                    <div style="font-size:2rem; margin-bottom:12px;">&#x1F4CA;</div>
+                    <h3 class="font-display font-700 text-primary m-0 mb-2" style="font-size:1rem;">Audit Intelligence
+                    </h3>
+                    <p class="text-secondary m-0" style="font-size:0.85rem; line-height:1.65;">Append-only event log. 6
+                        anomaly detection rules. Real-time compliance dashboard.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ROLES SECTION -->
+        <section id="roles"
+            style="padding:80px 24px; background:rgba(255,255,255,0.015); border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
+            <div style="max-width:1100px; margin:0 auto;">
+                <h2 class="font-display font-700 text-primary m-0" style="font-size:1.8rem;">5 Roles. Zero Overlap.</h2>
+                <p class="text-secondary m-0 mt-2" style="font-size:1rem;">Each role sees exactly what they need &mdash;
+                    nothing more.</p>
+
+                <div class="flex flex-wrap items-center mt-6 animate-on-scroll" style="gap:12px;">
+
+                    <div class="card" style="display:flex; align-items:center; gap:12px; padding:12px 20px;">
+                        <span class="status-dot" style="background:#3D7EFF; box-shadow:0 0 8px #3D7EFF;"></span>
+                        <div class="flex-col">
+                            <span class="text-primary font-600">Doctor</span>
+                            <span class="text-secondary" style="font-size:0.8rem;">Clinical Access</span>
+                        </div>
+                        <span class="badge badge-muted" style="margin-left:8px;">8 permissions</span>
+                    </div>
+
+                    <div class="card" style="display:flex; align-items:center; gap:12px; padding:12px 20px;">
+                        <span class="status-dot" style="background:#2DD4BF; box-shadow:0 0 8px #2DD4BF;"></span>
+                        <div class="flex-col">
+                            <span class="text-primary font-600">Nurse</span>
+                            <span class="text-secondary" style="font-size:0.8rem;">Care Support</span>
+                        </div>
+                        <span class="badge badge-muted" style="margin-left:8px;">5 permissions</span>
+                    </div>
+
+                    <div class="card" style="display:flex; align-items:center; gap:12px; padding:12px 20px;">
+                        <span class="status-dot" style="background:#A78BFA; box-shadow:0 0 8px #A78BFA;"></span>
+                        <div class="flex-col">
+                            <span class="text-primary font-600">Lab Technician</span>
+                            <span class="text-secondary" style="font-size:0.8rem;">Diagnostics</span>
+                        </div>
+                        <span class="badge badge-muted" style="margin-left:8px;">3 permissions</span>
+                    </div>
+
+                    <div class="card" style="display:flex; align-items:center; gap:12px; padding:12px 20px;">
+                        <span class="status-dot" style="background:#F59E0B; box-shadow:0 0 8px #F59E0B;"></span>
+                        <div class="flex-col">
+                            <span class="text-primary font-600">Admin Staff</span>
+                            <span class="text-secondary" style="font-size:0.8rem;">Administration</span>
+                        </div>
+                        <span class="badge badge-muted" style="margin-left:8px;">4 permissions</span>
+                    </div>
+
+                    <div class="card" style="display:flex; align-items:center; gap:12px; padding:12px 20px;">
+                        <span class="status-dot" style="background:#34D399; box-shadow:0 0 8px #34D399;"></span>
+                        <div class="flex-col">
+                            <span class="text-primary font-600">Patient</span>
+                            <span class="text-secondary" style="font-size:0.8rem;">Self Service</span>
+                        </div>
+                        <span class="badge badge-muted" style="margin-left:8px;">4 permissions</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE SECTION -->
+        <section id="architecture" style="padding:100px 24px; max-width:900px; margin:0 auto; text-align:center;">
+            <h2 class="font-display font-700 text-primary m-0 mb-6" style="font-size:2rem;">Trust Architecture</h2>
+
+            <div class="flex-col items-center animate-on-scroll" style="gap:8px;">
+
+                <div class="card w-full"
+                    style="height:52px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-left:3px solid #3D7EFF; border-radius:var(--radius-md);">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-700 text-muted">01 IDENTITY</span>
+                        <span class="badge badge-blue">MFA + JWT</span>
+                    </div>
+                </div>
+                <span class="text-muted text-xs">&darr;</span>
+
+                <div class="card w-full"
+                    style="height:52px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-left:3px solid #7BAEFF; border-radius:var(--radius-md);">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-700 text-muted">02 RBAC</span>
+                        <span class="badge badge-blue">Role Permissions</span>
+                    </div>
+                </div>
+                <span class="text-muted text-xs">&darr;</span>
+
+                <div class="card w-full"
+                    style="height:52px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-left:3px solid #2DD4BF; border-radius:var(--radius-md);">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-700 text-muted">03 ABAC</span>
+                        <span class="badge badge-teal">Context Evaluation</span>
+                    </div>
+                </div>
+                <span class="text-muted text-xs">&darr;</span>
+
+                <div class="card w-full"
+                    style="height:52px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-left:3px solid #F59E0B; border-radius:var(--radius-md);">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-700 text-muted">04 RISK</span>
+                        <span class="badge badge-amber">Action Classification</span>
+                    </div>
+                </div>
+                <span class="text-muted text-xs">&darr;</span>
+
+                <div class="card w-full"
+                    style="height:52px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-left:3px solid #FF6B35; border-radius:var(--radius-md);">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-700 text-muted">05 BREAK-GLASS</span>
+                        <span class="badge badge-orange">Emergency Access</span>
+                    </div>
+                </div>
+                <span class="text-muted text-xs">&darr;</span>
+
+                <div class="card w-full"
+                    style="height:52px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-left:3px solid #A78BFA; border-radius:var(--radius-md);">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-700 text-muted">06 AUDIT</span>
+                        <span class="badge badge-purple">Event Intelligence</span>
+                    </div>
+                </div>
+                <span class="text-muted text-xs">&darr;</span>
+
+                <div class="card w-full"
+                    style="height:52px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-left:3px solid #34D399; border-radius:var(--radius-md);">
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-700 text-muted">07 ANOMALY</span>
+                        <span class="badge badge-success">Threat Detection</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer
+            style="padding:48px 24px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2">
+                    <polygon points="12 2 22 7.5 22 18.5 12 24 2 18.5 2 7.5"></polygon>
+                </svg>
+                <span class="text-muted text-xs">&copy; 2024 SecureHealth IAM. Built for healthcare trust.</span>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs font-600 uppercase text-muted" style="letter-spacing:0.06em;">
+                <a href="#architecture" class="text-muted" style="text-decoration:none;">Architecture</a>
+                <span>&middot;</span>
+                <a href="auth.html" class="text-muted" style="text-decoration:none;">Demo</a>
+                <span>&middot;</span>
+                <a href="#roles" class="text-muted" style="text-decoration:none;">Roles</a>
+            </div>
+
+            <a href="auth.html" class="btn btn-ghost btn-sm">Access Platform &rarr;</a>
+        </footer>
+
+    </div> <!-- end content-layer -->
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: stop observing once animating in
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navigation background intensity on scroll
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Handle existing interactive links for smooth scroll 
+        // Handled by CSS scroll-behavior: smooth
+    </script>
+</body>
+
+</html>

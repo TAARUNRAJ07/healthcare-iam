@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication | SecureHealth IAM</title>
+    <link rel="stylesheet" href="design-system.css">
+    <style>
+        /* Two-column split layout */
+        .auth-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* LEFT DECORATIVE PANEL */
+        .auth-left {
+            width: 45%;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            background: linear-gradient(145deg, #0A1020 0%, #050A14 100%);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px;
+            z-index: 10;
+        }
+
+        /* RIGHT FORM PANEL */
+        .auth-right {
+            width: 55%;
+            margin-left: 45%;
+            background: var(--bg-void);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Layered Access Visualization Animation */
+        .access-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .access-bar-wrap {
+            width: 100%;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--border-subtle);
+            overflow: hidden;
+        }
+
+        .access-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+        }
+
+        @keyframes fillBar {
+            0% {
+                width: 0%;
+                transform: translateX(-10%);
+            }
+
+            50% {
+                width: 100%;
+                transform: translateX(0);
+            }
+
+            100% {
+                width: 0%;
+                transform: translateX(110%);
+            }
+        }
+
+        .bar-1 {
+            background: #3D7EFF;
+            animation: fillBar 4s infinite ease-in-out;
+        }
+
+        .bar-2 {
+            background: #2DD4BF;
+            animation: fillBar 3s infinite ease-in-out 0.5s;
+        }
+
+        .bar-3 {
+            background: #A78BFA;
+            animation: fillBar 5s infinite ease-in-out 1s;
+        }
+
+        .bar-4 {
+            background: #F59E0B;
+            animation: fillBar 3.5s infinite ease-in-out 0.2s;
+        }
+
+        .bar-5 {
+            background: #34D399;
+            animation: fillBar 4.5s infinite ease-in-out 0.8s;
+        }
+
+        /* Forms */
+        .auth-form {
+            transition: opacity 0.25s var(--ease-smooth), transform 0.25s var(--ease-smooth);
+        }
+
+        .auth-form.hidden-form {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .auth-form.active-form {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tab Switcher */
+        .tab-switcher {
+            display: flex;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+
+        .tab-btn.active {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Demo Quick Login Shortcut Pill */
+        .quick-pill {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* MFA Big OTP Input */
+        #otp-input {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            letter-spacing: 0.4em;
+            text-align: center;
+            padding: 16px;
+        }
+
+        /* Role Select Customization */
+        select.input-field {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7FA3' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            cursor: pointer;
+        }
+
+        /* Error Box */
+        #auth-error {
+            display: none;
+            background: var(--danger-bg);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            color: #FCA5A5;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        @keyframes shakeError {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        .shake {
+            animation: shakeError 0.4s ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-layout {
+                flex-direction: column;
+            }
+
+            .auth-left {
+                width: 100%;
+                position: relative;
+                height: auto;
+                padding: 32px 24px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+
+            .auth-left .middle-section {
+                display: none;
+            }
+
+            .auth-right {
+                width: 100%;
+                margin-left: 0;
+                padding: 32px 24px;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-mesh">
+
+    <div class="auth-layout">
+        <!-- LEFT PANEL -->
+        <div class="auth-left">
+            <!-- Top Box -->
+            <a href="index.html" class="flex items-center gap-2" style="text-decoration:none;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)"
+                    stroke-width="1.5">
+                    <polygon points="12 2 22 7.5 22 18.5 12 24 2 18.5 2 7.5"></polygon>
+                    <circle cx="12" cy="13" r="1.5" fill="var(--accent-primary)"></circle>
+                </svg>
+                <div class="flex-col">
+                    <span class="text-primary font-display font-700"
+                        style="font-size:1.1rem; letter-spacing:-0.02em;">SecureHealth</span>
+                    <span class="text-muted uppercase font-600" style="font-size:0.65rem; margin-top:-2px;">IAM
+                        Platform</span>
+                </div>
+            </a>
+
+            <!-- Middle Box Visualization -->
+            <div class="middle-section">
+                <div class="access-bars animate-fadeup">
+                    <div class="access-bar-wrap">
+                        <div class="access-bar-fill bar-1"></div>
+                    </div>
+                    <div class="access-bar-wrap">
+                        <div class="access-bar-fill bar-2"></div>
+                    </div>
+                    <div class="access-bar-wrap">
+                        <div class="access-bar-fill bar-3"></div>
+                    </div>
+                    <div class="access-bar-wrap">
+                        <div class="access-bar-fill bar-4"></div>
+                    </div>
+                    <div class="access-bar-wrap">
+                        <div class="access-bar-fill bar-5"></div>
+                    </div>
+                </div>
+
+                <div class="font-display font-700 text-primary animate-fadeup delay-1"
+                    style="font-size:3rem; line-height:1;">2,847</div>
+                <div class="text-muted text-xs uppercase font-600 animate-fadeup delay-1"
+                    style="letter-spacing:0.06em; margin-top:4px;">Security events logged</div>
+
+                <div class="flex gap-6 mt-6 animate-fadeup delay-2">
+                    <div class="flex-col">
+                        <span class="font-display font-700 text-accent" style="font-size:1.3rem;">5</span>
+                        <span class="text-muted text-xs uppercase font-600">Active Roles</span>
+                    </div>
+                    <div class="flex-col">
+                        <span class="font-display font-700 text-accent" style="font-size:1.3rem;">99.9%</span>
+                        <span class="text-muted text-xs uppercase font-600">Uptime</span>
+                    </div>
+                    <div class="flex-col">
+                        <span class="font-display font-700 text-accent" style="font-size:1.3rem;">0</span>
+                        <span class="text-muted text-xs uppercase font-600">Breaches</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Box -->
+            <div class="bottom-section animate-fadeup delay-3">
+                <p class="text-muted" style="font-size:0.8rem; line-height:1.7; font-style:italic;">
+                    "Every access decision is a trust decision. This platform ensures
+                    those decisions are made with precision and accountability."
+                </p>
+                <p class="text-muted text-xs mt-2">&mdash; Healthcare IAM Design Principle</p>
+
+                <div class="flex gap-2 mt-4 flex-wrap">
+                    <span class="badge badge-muted"><span class="status-dot"
+                            style="background:var(--role-doctor);"></span> Doctor</span>
+                    <span class="badge badge-muted"><span class="status-dot"
+                            style="background:var(--role-nurse);"></span> Nurse</span>
+                    <span class="badge badge-muted"><span class="status-dot" style="background:var(--role-lab);"></span>
+                        Lab</span>
+                    <span class="badge badge-muted"><span class="status-dot"
+                            style="background:var(--role-admin);"></span> Admin</span>
+                    <span class="badge badge-muted"><span class="status-dot"
+                            style="background:var(--role-patient);"></span> Patient</span>
+                </div>
+            </div>
+        </div> <!-- end auth-left -->
+
+        <!-- RIGHT PANEL -->
+        <div class="auth-right">
+            <div class="form-container animate-fadeup">
+
+                <!-- ERROR BOX -->
+                <div id="auth-error"></div>
+
+                <!-- TABS (Visible in Mode A and B) -->
+                <div class="tab-switcher" id="tab-switcher">
+                    <button class="tab-btn active" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+                    <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Register</button>
+                </div>
+
+                <!-- ================= MODE A: SIGN IN ================= -->
+                <div id="form-signin" class="auth-form active-form">
+                    <div class="mb-6">
+                        <h2 class="font-display font-700 text-primary"
+                            style="font-size:1.6rem; letter-spacing:-0.02em;">Welcome back</h2>
+                        <p class="text-secondary text-sm mt-2">Access your secure dashboard</p>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); submitSignIn();" class="flex-col gap-4">
+                        <div class="input-group">
+                            <label class="input-label">Username</label>
+                            <input type="text" id="username" class="input-field" placeholder="your.username" required>
+                        </div>
+
+                        <div class="input-group">
+                            <div class="flex justify-between items-center w-full">
+                                <label class="input-label m-0">Password</label>
+                                <a href="#" class="text-accent text-xs" style="text-decoration:none;">Forgot
+                                    password?</a>
+                            </div>
+                            <input type="password" id="password" class="input-field"
+                                placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required>
+                        </div>
+
+                        <button type="button" onclick="toggleDemoAccounts()" class="btn btn-ghost btn-sm mt-2"
+                            style="align-self:flex-start;">Demo accounts &darr;</button>
+                        <div id="demo-card" class="card hidden p-3 mt-2" style="border-color:var(--border-accent);">
+                            <table class="data-table">
+                                <tbody>
+                                    <tr onclick="fillDemo('dr.chen', 'Doctor@123')">
+                                        <td class="p-2"><span class="badge badge-blue">Doctor</span></td>
+                                        <td class="p-2 text-primary font-600">dr.chen</td>
+                                        <td class="text-muted p-2 font-mono text-xs">Doctor@123</td>
+                                    </tr>
+                                    <tr onclick="fillDemo('nurse.raj', 'Nurse@123')">
+                                        <td class="p-2"><span class="badge badge-teal">Nurse</span></td>
+                                        <td class="p-2 text-primary font-600">nurse.raj</td>
+                                        <td class="text-muted p-2 font-mono text-xs">Nurse@123</td>
+                                    </tr>
+                                    <tr onclick="fillDemo('admin.kevin', 'Admin@123')">
+                                        <td class="p-2"><span class="badge badge-amber">Admin</span></td>
+                                        <td class="p-2 text-primary font-600">admin.kevin</td>
+                                        <td class="text-muted p-2 font-mono text-xs">Admin@123</td>
+                                    </tr>
+                                    <tr onclick="fillDemo('lab.priya', 'Lab@123')">
+                                        <td class="p-2"><span class="badge badge-purple">Lab</span></td>
+                                        <td class="p-2 text-primary font-600">lab.priya</td>
+                                        <td class="text-muted p-2 font-mono text-xs">Lab@123</td>
+                                    </tr>
+                                    <tr onclick="fillDemo('patient.john', 'Patient@123')">
+                                        <td class="p-2"><span class="badge badge-success">Patient</span></td>
+                                        <td class="p-2 text-primary font-600">patient.john</td>
+                                        <td class="text-muted p-2 font-mono text-xs">Patient@123</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button type="submit" id="signin-btn" class="btn btn-primary w-full btn-lg mt-4">Sign In
+                            &rarr;</button>
+                    </form>
+
+                    <div class="divider"></div>
+                    <div class="text-center text-muted text-xs uppercase font-600"
+                        style="margin-top:-34px; background:var(--bg-void); display:inline-block; padding:0 8px; position:relative; z-index:2; left:50%; transform:translateX(-50%);">
+                        or continue with demo</div>
+
+                    <div class="quick-pill">
+                        <button onclick="quickLogin('dr.chen')" class="btn btn-ghost btn-sm">Login as Doctor</button>
+                        <button onclick="quickLogin('nurse.raj')" class="btn btn-ghost btn-sm">Login as Nurse</button>
+                        <button onclick="quickLogin('admin.kevin')" class="btn btn-ghost btn-sm">Login as Admin</button>
+                    </div>
+                </div>
+
+                <!-- ================= MODE B: REGISTER ================= -->
+                <div id="form-register" class="auth-form hidden-form">
+                    <div class="mb-6">
+                        <h2 class="font-display font-700 text-primary"
+                            style="font-size:1.6rem; letter-spacing:-0.02em;">Create account</h2>
+                        <p class="text-secondary text-sm mt-2">Join the SecureHealth platform</p>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); submitRegister();" class="flex-col gap-4">
+                        <div class="input-group">
+                            <label class="input-label">Full Name</label>
+                            <input type="text" id="reg-name" class="input-field" placeholder="Dr. Jane Smith"
+                                oninput="autoGenUsername()" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Email</label>
+                            <input type="email" id="reg-email" class="input-field" placeholder="jane@hospital.org"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Username</label>
+                            <input type="text" id="reg-username" class="input-field btn-ghost" placeholder="dr.jane"
+                                readonly>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Role</label>
+                            <select id="reg-role" class="input-field" onchange="previewRole()" required>
+                                <option value="" disabled selected>Select Role...</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="nurse">Nurse</option>
+                                <option value="lab_tech">Lab Technician</option>
+                                <option value="admin_staff">Admin Staff</option>
+                                <option value="patient">Patient</option>
+                            </select>
+                        </div>
+
+                        <div id="role-preview" class="card hidden p-3 m-0"
+                            style="background:rgba(255,255,255,0.02); display:none; animation:fadeIn 0.3s;">
+                            <div class="flex items-center gap-2">
+                                <span id="prev-dot" class="status-dot"></span>
+                                <span id="prev-name" class="font-600 text-primary text-sm">Role</span>
+                            </div>
+                            <p id="prev-desc" class="text-xs text-secondary mt-2 mb-0"></p>
+                        </div>
+
+                        <div class="input-group" id="dept-group" style="display:none;">
+                            <label class="input-label">Department</label>
+                            <input type="text" id="reg-dept" class="input-field" placeholder="Cardiology">
+                        </div>
+
+                        <div class="flex gap-4 w-full">
+                            <div class="input-group w-full">
+                                <label class="input-label">Password</label>
+                                <input type="password" id="reg-pass" class="input-field"
+                                    placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" required>
+                            </div>
+                            <div class="input-group w-full">
+                                <label class="input-label">Confirm</label>
+                                <input type="password" id="reg-pass-confirm" class="input-field"
+                                    placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-full btn-lg mt-2">Create Account &rarr;</button>
+                    </form>
+                </div>
+
+                <!-- ================= MODE C: MFA ================= -->
+                <div id="form-mfa" class="auth-form hidden-form">
+                    <div class="mb-6 flex-col items-center text-center">
+                        <div class="badge badge-muted mb-4"><span class="status-dot online"></span> Verifying: <span
+                                id="mfa-user-label" class="text-primary font-600 ml-1">user</span></div>
+                        <h2 class="font-display font-700 text-primary"
+                            style="font-size:1.6rem; letter-spacing:-0.02em;">Two-factor auth</h2>
+                        <p class="text-secondary text-sm mt-2">Enter the 6-digit code from your authenticator</p>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); submitMFA();" class="flex-col gap-4">
+                        <input type="text" id="otp-input" class="input-field mono w-full" maxlength="6"
+                            placeholder="000000" autocomplete="off" oninput="if(this.value.length===6) submitMFA();"
+                            autofocus>
+                        <p class="text-muted text-xs text-center m-0">Demo bypass: enter 000000</p>
+
+                        <button type="submit" id="mfa-btn" class="btn btn-primary w-full btn-lg mt-4">Verify Identity
+                            &rarr;</button>
+
+                        <div class="text-center mt-4">
+                            <button type="button" onclick="cancelMFA()" class="btn btn-ghost btn-sm"
+                                style="border:none;">&larr; Use different account</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div> <!-- end auth-right -->
+    </div> <!-- end layout -->
+
+    <script>
+        const API_URL = "http://localhost:5000";
+        let pendingUsername = null;
+
+        function showError(msg) {
+            const errBox = document.getElementById('auth-error');
+            errBox.textContent = msg;
+            errBox.style.display = 'block';
+            errBox.classList.remove('shake');
+            void errBox.offsetWidth; // trigger reflow
+            errBox.classList.add('shake');
+            setTimeout(() => { errBox.style.display = 'none'; }, 5000);
+        }
+
+        function switchTab(tab) {
+            document.getElementById('auth-error').style.display = 'none';
+            if (tab === 'signin') {
+                document.getElementById('tab-signin').classList.add('active');
+                document.getElementById('tab-register').classList.remove('active');
+                document.getElementById('form-signin').classList.remove('hidden-form');
+                document.getElementById('form-register').classList.add('hidden-form');
+            } else {
+                document.getElementById('tab-register').classList.add('active');
+                document.getElementById('tab-signin').classList.remove('active');
+                document.getElementById('form-register').classList.remove('hidden-form');
+                document.getElementById('form-signin').classList.add('hidden-form');
+            }
+        }
+
+        function toggleDemoAccounts() {
+            const card = document.getElementById('demo-card');
+            card.classList.toggle('hidden');
+            card.style.display = card.classList.contains('hidden') ? 'none' : 'block';
+        }
+
+        function fillDemo(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            toggleDemoAccounts();
+        }
+
+        function autoGenUsername() {
+            const name = document.getElementById('reg-name').value;
+            const username = name.toLowerCase().replace(/[^a-z0-9]/g, '.').replace(/\.+/g, '.');
+            document.getElementById('reg-username').value = username || '';
+        }
+
+        function previewRole() {
+            const role = document.getElementById('reg-role').value;
+            const card = document.getElementById('role-preview');
+            const dot = document.getElementById('prev-dot');
+            const name = document.getElementById('prev-name');
+            const desc = document.getElementById('prev-desc');
+            const deptGroup = document.getElementById('dept-group');
+
+            card.style.display = 'block';
+
+            const config = {
+                doctor: { color: 'var(--role-doctor)', name: 'Doctor', desc: 'Can access patients, write prescriptions, and order labs.' },
+                nurse: { color: 'var(--role-nurse)', name: 'Nurse', desc: 'Can access patients and update vital signs.' },
+                lab_tech: { color: 'var(--role-lab)', name: 'Lab Technician', desc: 'Can process lab requests and upload reports.' },
+                admin_staff: { color: 'var(--role-admin)', name: 'Admin Staff', desc: 'Can access billing, schedules, and the audit log.' },
+                patient: { color: 'var(--role-patient)', name: 'Patient', desc: 'Can only view own personal health records.' }
+            };
+
+            if (config[role]) {
+                dot.style.background = config[role].color;
+                dot.style.boxShadow = `0 0 8px ${config[role].color}`;
+                name.textContent = config[role].name;
+                desc.textContent = config[role].desc;
+                card.style.borderLeft = `3px solid ${config[role].color}`;
+
+                deptGroup.style.display = ['doctor', 'nurse', 'lab_tech'].includes(role) ? 'flex' : 'none';
+            }
+        }
+
+        function submitRegister() {
+            showError("Registration is simulated in demo mode. Switching to Sign In...");
+            setTimeout(() => {
+                fillDemo('dr.chen', 'Doctor@123');
+                switchTab('signin');
+            }, 2000);
+        }
+
+        function showMFA(username) {
+            pendingUsername = username;
+            document.getElementById('mfa-user-label').textContent = username;
+            document.getElementById('tab-switcher').style.display = 'none';
+            document.getElementById('form-signin').classList.add('hidden-form');
+            document.getElementById('form-mfa').classList.remove('hidden-form');
+            document.getElementById('otp-input').value = '';
+            setTimeout(() => document.getElementById('otp-input').focus(), 100);
+        }
+
+        function cancelMFA() {
+            pendingUsername = null;
+            document.getElementById('tab-switcher').style.display = 'flex';
+            document.getElementById('form-mfa').classList.add('hidden-form');
+            document.getElementById('form-signin').classList.remove('hidden-form');
+        }
+
+        async function submitSignIn() {
+            const btn = document.getElementById('signin-btn');
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            btn.innerHTML = `<span class="spinner"></span> Verifying...`;
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username: user, password: pass })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.requires_mfa) {
+                    showMFA(user);
+                } else {
+                    showError(data.error || "Login failed");
+                }
+            } catch (err) {
+                showError("Backend connection failed.");
+            } finally {
+                btn.innerHTML = `Sign In &rarr;`;
+                btn.disabled = false;
+            }
+        }
+
+        async function submitMFA() {
+            const btn = document.getElementById('mfa-btn');
+            const otp = document.getElementById('otp-input').value;
+
+            if (otp.length !== 6) return;
+
+            btn.innerHTML = `<span class="spinner"></span> Verifying...`;
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/auth/verify-mfa`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username: pendingUsername, otp: otp })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.token) {
+                    // Success! Redirect to dashboard.
+                    localStorage.setItem("iam_token", data.token);
+                    localStorage.setItem("iam_user", JSON.stringify(data.user));
+                    window.location.href = "dashboard.html";
+                } else {
+                    showError(data.error || "Invalid OTP code");
+                    document.getElementById('otp-input').value = '';
+
+                    // Shake the OTP input
+                    const otpEl = document.getElementById('otp-input');
+                    otpEl.classList.add('shake');
+                    setTimeout(() => otpEl.classList.remove('shake'), 400);
+                }
+            } catch (err) {
+                showError("Backend connection failed.");
+            } finally {
+                btn.innerHTML = `Verify Identity &rarr;`;
+                btn.disabled = false;
+            }
+        }
+
+        function quickLogin(username) {
+            let pass = 'Doctor@123';
+            if (username === 'nurse.raj') pass = 'Nurse@123';
+            if (username === 'admin.kevin') pass = 'Admin@123';
+            fillDemo(username, pass);
+            submitSignIn();
+        }
+    </script>
+</body>
+
+</html>

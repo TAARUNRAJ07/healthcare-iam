@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Intelligence Center | SecureHealth IAM</title>
+    <link rel="stylesheet" href="design-system.css">
+    <link rel="stylesheet" href="dashboard-shell.css">
+</head>
+
+<body class="bg-mesh">
+
+    <!-- 1. LOADING BAR -->
+    <div class="loading-bar" id="loading-bar"></div>
+
+    <!-- 2. NAVIGATION BAR (SOC specific) -->
+    <nav class="dash-nav" style="background:linear-gradient(135deg, rgba(13,27,53,0.95) 0%, rgba(10,22,40,0.95) 100%);">
+        <div class="dash-nav-left">
+            <a href="dashboard.html" class="logo" style="text-decoration:none; color:var(--text-primary);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)"
+                    stroke-width="1.5">
+                    <polygon points="12 2 22 7.5 22 18.5 12 24 2 18.5 2 7.5"></polygon>
+                    <circle cx="12" cy="13" r="1.5" fill="var(--accent-primary)"></circle>
+                </svg>
+                <span>SecureHealth</span>
+            </a>
+
+            <div class="nav-separator"></div>
+            <div id="nav-breadcrumb">Audit Intelligence Center</div>
+
+            <div class="nav-separator"></div>
+            <!-- LIVE ANOMALY TICKER -->
+            <div id="anomaly-ticker-container" class="flex items-center"
+                style="overflow:hidden; max-width:400px; white-space:nowrap; -webkit-mask-image:linear-gradient(90deg, #000 80%, transparent 100%);">
+                <div id="live-anomaly-ticker" class="flex items-center gap-2">
+                    <!-- Populated by JS -->
+                    <span class="text-xs text-muted font-600 uppercase">Monitoring Live Events...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-nav-right">
+            <span class="text-xs text-muted font-mono" id="refresh-counter">Auto-refresh in 30s</span>
+            <div class="nav-separator"></div>
+
+            <div id="user-pill">
+                <div id="user-avatar" class="avatar-circle"
+                    style="background:rgba(255,107,53,0.15); color:var(--breakglass); border:1px solid var(--breakglass);">
+                    AS</div>
+                <span id="user-name">Loading...</span>
+                <span id="role-badge" class="badge bg-danger-light text-danger font-mono"
+                    style="border:1px solid rgba(239,68,68,0.3);">ADMIN</span>
+            </div>
+
+            <div class="nav-separator"></div>
+            <button class="btn btn-ghost btn-sm" onclick="logout()">Logout &rarr;</button>
+        </div>
+    </nav>
+
+    <!-- 3. MAIN CONTENT (Full width for Security Dashboard) -->
+    <main class="dash-main" style="margin-left:0; width:100%; padding-top:88px;">
+        <div class="dash-content" style="max-width:1800px; margin:0 auto;">
+
+            <!-- Page Header with Export -->
+            <div class="dash-page-header flex justify-between items-end">
+                <div>
+                    <h1 class="page-title m-0">Security Operations Dashboard</h1>
+                    <p class="page-subtitle text-xs uppercase font-600 tracking-wide mt-2">Compliance & Threat
+                        Monitoring</p>
+                </div>
+                <button class="btn btn-primary" onclick="exportEvents()">
+                    <span style="font-size:1.1rem;">&#8595;</span> Export JSON
+                </button>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-cards" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+
+                <div class="stat-card" style="border-top:2px solid var(--accent-primary);">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs uppercase font-600 text-muted tracking-wide">Total Events</span>
+                        <span style="font-size:1.2rem; opacity:0.8;">&#128193;</span>
+                    </div>
+                    <div class="font-display font-700 text-primary mb-1" style="font-size:2rem; line-height:1;"
+                        id="card-total">0</div>
+                    <div class="text-xs text-secondary font-mono" id="card-total-sub">0 total in log</div>
+                </div>
+
+                <div class="stat-card" style="border-top:2px solid var(--danger);">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs uppercase font-600 text-muted tracking-wide">Access Denied</span>
+                        <span style="font-size:1.2rem; opacity:0.8;">&#9940;</span>
+                    </div>
+                    <div class="font-display font-700 text-danger mb-1" style="font-size:2rem; line-height:1;"
+                        id="card-denied">0</div>
+                    <div class="text-xs text-secondary font-mono">Blocks today</div>
+                </div>
+
+                <div class="stat-card" style="border-top:2px solid var(--warning);" id="card-anomaly-box">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs uppercase font-600 text-muted tracking-wide">Anomalies Detected</span>
+                        <span style="font-size:1.2rem; opacity:0.8;">&#9888;&#65039;</span>
+                    </div>
+                    <div class="font-display font-700 text-warning mb-1" style="font-size:2rem; line-height:1;"
+                        id="card-anomaly">0</div>
+                    <div class="text-xs text-secondary font-mono" id="card-anomaly-sub">0 HIGH/CRITICAL</div>
+                </div>
+
+                <div class="stat-card" style="border-top:2px solid var(--breakglass);">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs uppercase font-600 text-muted tracking-wide">Pending Reviews</span>
+                        <span style="font-size:1.2rem; opacity:0.8;">&#128275;</span>
+                    </div>
+                    <div class="font-display font-700 text-breakglass mb-1" style="font-size:2rem; line-height:1;"
+                        id="card-bg">0</div>
+                    <div class="text-xs text-secondary font-mono">Break-Glass Queued</div>
+                </div>
+
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="card p-4 mt-6 mb-6 bg-elevated border-subtle">
+                <div class="flex flex-wrap gap-4 items-end">
+                    <div class="input-group" style="flex:1; min-width:140px;">
+                        <label class="input-label">Role</label>
+                        <select id="f-role" class="input-field">
+                            <option value="">Any Role</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="nurse">Nurse</option>
+                            <option value="lab_tech">Lab Tech</option>
+                            <option value="admin_staff">Admin Staff</option>
+                            <option value="patient">Patient</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" style="flex:1; min-width:140px;">
+                        <label class="input-label">Outcome</label>
+                        <select id="f-outcome" class="input-field">
+                            <option value="">Any Outcome</option>
+                            <option value="GRANTED">Granted</option>
+                            <option value="DENIED">Denied</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" style="flex:1; min-width:160px;">
+                        <label class="input-label">Event Type</label>
+                        <select id="f-type" class="input-field">
+                            <option value="">All Types</option>
+                            <option value="LOGIN_SUCCESS">LOGIN_SUCCESS</option>
+                            <option value="LOGIN_FAILED">LOGIN_FAILED</option>
+                            <option value="ACCESS_GRANTED">ACCESS_GRANTED</option>
+                            <option value="ACCESS_DENIED">ACCESS_DENIED</option>
+                            <option value="ANOMALY_FLAGGED">ANOMALY_FLAGGED</option>
+                            <option value="BREAKGLASS_ACTIVATED">BREAKGLASS_ACTIVATED</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" style="flex:1; min-width:140px;">
+                        <label class="input-label">From</label>
+                        <input type="date" id="f-from" class="input-field">
+                    </div>
+
+                    <div class="input-group" style="flex:1; min-width:140px;">
+                        <label class="input-label">To</label>
+                        <input type="date" id="f-to" class="input-field">
+                    </div>
+
+                    <div class="flex items-center gap-4" style="height:42px;">
+                        <label class="flex items-center gap-2 cursor-pointer text-sm font-500">
+                            <input type="checkbox" id="f-anomaly"
+                                style="accent-color:var(--warning); width:16px; height:16px;">
+                            <span class="text-warning">Anomalies Only</span>
+                        </label>
+
+                        <label class="flex items-center gap-2 cursor-pointer text-sm font-500">
+                            <input type="checkbox" id="f-bg"
+                                style="accent-color:var(--breakglass); width:16px; height:16px;">
+                            <span class="text-breakglass">Break-Glass Only</span>
+                        </label>
+                    </div>
+
+                    <div class="flex gap-2 w-full justify-end mt-2 md:mt-0 md:w-auto">
+                        <button class="btn btn-ghost" onclick="clearFilters()">Clear</button>
+                        <button class="btn btn-primary" onclick="applyFilters()">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Columns Grid -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+                <!-- Audit Events Table (2/3 width) -->
+                <div class="xl:col-span-2">
+
+                    <div class="card p-0 overflow-hidden mb-6 flex flex-col h-full">
+                        <div
+                            class="p-4 border-b border-[var(--border-subtle)] flex justify-between items-center bg-elevated">
+                            <h2 class="font-display font-600 m-0 text-sm">Security Event Log</h2>
+                            <span class="badge badge-muted font-mono" id="table-info">0 total</span>
+                        </div>
+
+                        <div class="overflow-x-auto flex-1">
+                            <table class="data-table" id="audit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Event Type</th>
+                                        <th>User</th>
+                                        <th>Role</th>
+                                        <th>Action</th>
+                                        <th>Resource</th>
+                                        <th>Outcome</th>
+                                        <th>Flags</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="event-tbody">
+                                    <tr>
+                                        <td colspan="8" class="text-center p-8 text-muted">Loading events...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div
+                            class="p-3 border-t border-[var(--border-subtle)] flex justify-between items-center bg-elevated">
+                            <span class="text-xs text-muted font-mono" id="page-info">Showing 0-0 of 0</span>
+                            <div class="flex gap-2 items-center">
+                                <button class="btn btn-ghost btn-xs" id="btn-prev"
+                                    onclick="changePage(-1)">&larr;</button>
+                                <input type="number" id="page-input" value="1" min="1"
+                                    class="input-field text-center p-1" style="width:50px; height:28px;"
+                                    onchange="jumpToPage()">
+                                <button class="btn btn-ghost btn-xs" id="btn-next"
+                                    onclick="changePage(1)">&rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inline Detail Panel -->
+                    <div id="detail-panel" class="card bg-void border-[var(--accent-primary)] hidden mb-6"
+                        style="box-shadow:0 0 20px rgba(61,126,255,0.05);">
+                        <div class="flex justify-between items-center mb-4 border-b border-[var(--border-subtle)] pb-3">
+                            <h3 class="font-display font-600 m-0 text-sm text-primary flex items-center gap-2">
+                                <span style="color:var(--accent-primary);">&#9881;&#65039;</span> Event Payload
+                                Inspector
+                            </h3>
+                            <button class="btn btn-ghost btn-xs" onclick="closeDetail()">&times; Close</button>
+                        </div>
+                        <div id="detail-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Break-Glass Review Queue (1/3 width) -->
+                <div class="xl:col-span-1">
+                    <div class="card p-0 overflow-hidden border-[var(--breakglass)]">
+                        <div class="p-4 border-b border-[var(--border-subtle)] flex justify-between items-center"
+                            style="background:rgba(255,107,53,0.05);">
+                            <h2 class="font-display font-600 m-0 text-sm" id="bg-title"
+                                style="color:var(--breakglass);">🚨 Compliance Review Queue</h2>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Justification</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bg-tbody">
+                                    <tr>
+                                        <td colspan="3" class="text-center p-8 text-muted">Loading queue...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- End Grid -->
+
+        </div>
+    </main>
+
+    <!-- Side Slide Panel: User Activity -->
+    <div id="user-overlay" class="modal-backdrop" style="display:none; z-index:199;" onclick="closeUserPanel()"></div>
+    <div id="user-panel"
+        style="position:fixed; top:0; right:-500px; width:460px; height:100vh; background:var(--bg-void); border-left:1px solid var(--border-subtle); z-index:200; transition:right 0.3s var(--ease-smooth); display:flex; flex-direction:column;">
+
+        <div class="p-6 border-b border-[var(--border-subtle)] flex justify-between items-center bg-elevated">
+            <h2 class="font-display font-700 m-0 text-primary" id="panel-title">Activity Profile</h2>
+            <button class="btn btn-ghost btn-sm" onclick="closeUserPanel()">&times; Close</button>
+        </div>
+
+        <div class="p-6 flex-1 overflow-y-auto" id="panel-body">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <span class="text-muted mt-4">Analyzing actor history...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="modal-backdrop" style="display:none;">
+        <div class="modal">
+            <h2 class="font-display font-700 m-0 mb-2" id="modal-title">Review Access</h2>
+            <p class="text-secondary text-sm mb-6">Provide compliance review notes for this break-glass event. This
+                action is permanently logged to the audit trail.</p>
+
+            <div class="input-group mb-6">
+                <label class="input-label">Compliance Notes (Required)</label>
+                <textarea id="modal-notes" class="input-field" rows="4"
+                    placeholder="Reviewer comments regarding the legitimacy of this emergency access..."></textarea>
+            </div>
+
+            <div class="flex gap-3 mt-6">
+                <button id="modal-confirm" class="btn btn-primary w-full">Confirm Decision</button>
+                <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="audit.js"></script>
+</body>
+
+</html>

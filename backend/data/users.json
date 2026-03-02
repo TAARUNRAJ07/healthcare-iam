@@ -1,0 +1,75 @@
+[
+    {
+        "id": "U001",
+        "full_name": "Dr. Sarah Chen",
+        "username": "dr.chen",
+        "password_hash": "hashed_Doctor@123",
+        "role": "doctor",
+        "department": "Cardiology",
+        "shift_start": 8,
+        "shift_end": 20,
+        "assigned_patients": [
+            "P001",
+            "P002"
+        ],
+        "totp_secret": "JBSWY3DPEHPK3PXP",
+        "is_active": true
+    },
+    {
+        "id": "U002",
+        "full_name": "Nurse Raj Mehta",
+        "username": "nurse.raj",
+        "password_hash": "hashed_Nurse@123",
+        "role": "nurse",
+        "department": "Cardiology",
+        "shift_start": 7,
+        "shift_end": 19,
+        "assigned_patients": [
+            "P001",
+            "P002",
+            "P003"
+        ],
+        "totp_secret": "JBSWY3DPEHPK3PXP",
+        "is_active": true
+    },
+    {
+        "id": "U003",
+        "full_name": "Lab Tech Priya Das",
+        "username": "lab.priya",
+        "password_hash": "hashed_Lab@123",
+        "role": "lab_tech",
+        "department": "Pathology",
+        "shift_start": 9,
+        "shift_end": 17,
+        "assigned_patients": [],
+        "totp_secret": "JBSWY3DPEHPK3PXP",
+        "is_active": true
+    },
+    {
+        "id": "U004",
+        "full_name": "Admin Kevin Morris",
+        "username": "admin.kevin",
+        "password_hash": "hashed_Admin@123",
+        "role": "admin_staff",
+        "department": "Administration",
+        "shift_start": 9,
+        "shift_end": 17,
+        "assigned_patients": [],
+        "totp_secret": "JBSWY3DPEHPK3PXP",
+        "is_active": true
+    },
+    {
+        "id": "U005",
+        "full_name": "John Doe",
+        "username": "patient.john",
+        "password_hash": "hashed_Patient@123",
+        "role": "patient",
+        "department": null,
+        "shift_start": null,
+        "shift_end": null,
+        "assigned_patients": [],
+        "own_patient_id": "P005",
+        "totp_secret": "JBSWY3DPEHPK3PXP",
+        "is_active": true
+    }
+]

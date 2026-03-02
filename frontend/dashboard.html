@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SecureHealth IAM</title>
+    <link rel="stylesheet" href="design-system.css">
+    <link rel="stylesheet" href="dashboard-shell.css">
+</head>
+
+<body class="bg-mesh">
+
+    <!-- 1. LOADING BAR -->
+    <div class="loading-bar" id="loading-bar"></div>
+
+    <!-- 2. NAVIGATION BAR -->
+    <nav class="dash-nav">
+        <div class="dash-nav-left">
+            <!-- Mobile Sidebar Toggle -->
+            <button id="sidebar-toggle" onclick="document.body.classList.toggle('sidebar-open')">&#9776;</button>
+
+            <!-- Logo -->
+            <a href="index.html" class="logo" style="text-decoration:none; color:var(--text-primary);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)"
+                    stroke-width="1.5">
+                    <polygon points="12 2 22 7.5 22 18.5 12 24 2 18.5 2 7.5"></polygon>
+                    <circle cx="12" cy="13" r="1.5" fill="var(--accent-primary)"></circle>
+                </svg>
+                <span>SecureHealth</span>
+            </a>
+
+            <div class="nav-separator"></div>
+            <div id="nav-breadcrumb">Dashboard</div>
+        </div>
+
+        <div class="dash-nav-right">
+            <!-- Shift Status -->
+            <div id="shift-badge" class="badge badge-muted">
+                <span class="status-dot"></span> Checking shift...
+            </div>
+
+            <div class="nav-separator"></div>
+
+            <!-- User Pill -->
+            <div id="user-pill">
+                <div id="user-avatar" class="avatar-circle">?</div>
+                <span id="user-name">Loading...</span>
+                <span id="role-badge" class="badge badge-muted">ROLE</span>
+            </div>
+
+            <div class="nav-separator"></div>
+
+            <div id="token-timer">00:00</div>
+
+            <button class="btn btn-ghost btn-sm" onclick="logout()">
+                Logout &rarr;
+            </button>
+        </div>
+    </nav>
+
+    <!-- 3. SIDEBAR -->
+    <aside class="dash-sidebar" id="sidebar">
+        <!-- Populated by JS -->
+    </aside>
+
+    <!-- Active Break-Glass Banner -->
+    <div id="breakglass-banner" class="hidden"
+        style="position:fixed; top:60px; left:220px; right:0; z-index:99; background:rgba(255,107,53,0.12); border-bottom:2px solid var(--breakglass); padding:10px 24px; display:flex; align-items:center; justify-content:space-between; display:none;">
+        <div class="flex items-center gap-2">
+            <span style="color:var(--breakglass); font-weight:700; font-size:0.85rem;">&#128680; BREAK-GLASS
+                ACTIVE</span>
+            <span id="breakglass-banner-context" class="text-secondary text-sm"></span>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="text-xs uppercase text-muted font-600">Expires in</span>
+            <span id="breakglass-timer" class="font-mono text-breakglass font-700"
+                style="color:var(--breakglass);">15:00</span>
+        </div>
+    </div>
+
+    <!-- 4. MAIN CONTENT AREA -->
+    <main class="dash-main">
+        <div class="dash-content">
+
+            <!-- Page Header -->
+            <div class="dash-page-header">
+                <h1 class="page-title" id="page-title">Loading...</h1>
+                <p class="page-subtitle" id="page-subtitle"></p>
+            </div>
+
+            <!-- Summary Cards Row -->
+            <div class="summary-cards" id="summary-cards">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Data Section Area -->
+            <div id="data-section-area">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <span class="text-muted mt-4">Loading data...</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 5. MODAL CONTAINERS -->
+
+    <!-- Step-Up Modal -->
+    <div id="stepup-modal" class="modal-backdrop" style="display:none;">
+        <div class="modal">
+            <div class="flex items-center gap-2 mb-4">
+                <span style="font-size:1.4rem;">&#9888;&#65039;</span>
+                <h2 class="font-display font-700 m-0" style="color:var(--warning); font-size:1.2rem;">Step-Up
+                    Authentication</h2>
+            </div>
+
+            <div id="stepup-risk-badge" class="mb-4"></div>
+
+            <p id="stepup-message" class="text-secondary text-sm mb-6"></p>
+
+            <div class="divider"></div>
+
+            <div class="input-group mb-4">
+                <label class="input-label">Verification OTP</label>
+                <input type="text" id="stepup-otp" class="input-field mono" placeholder="000000" maxlength="6"
+                    style="font-size:1.5rem; text-align:center; padding:16px;">
+                <p class="text-muted text-xs text-center m-0 mt-2">Demo: enter 000000 to bypass OTP</p>
+            </div>
+
+            <div class="input-group mb-4" id="stepup-justification-group" style="display:none;">
+                <label class="input-label">Justification (required)</label>
+                <textarea id="stepup-justification" class="input-field" rows="3"
+                    placeholder="Provide clinical justification for this high-risk action..."></textarea>
+            </div>
+
+            <div class="flex gap-3 mt-6">
+                <button id="stepup-confirm-btn" class="btn btn-primary w-full" onclick="confirmStepUp()">Verify &amp;
+                    Proceed</button>
+                <button class="btn btn-ghost" onclick="closeStepUpModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Break-Glass Modal -->
+    <div id="breakglass-modal" class="modal-backdrop" style="display:none;">
+        <div class="modal">
+
+            <div
+                style="background:var(--danger-bg); border:1px solid rgba(239,68,68,0.20); border-radius:var(--radius-sm); padding:10px 16px; margin-bottom:16px;">
+                <span class="text-danger" style="font-size:0.8rem; font-weight:600;">&#9888;&#65039; This session will
+                    be flagged for mandatory compliance review.</span>
+            </div>
+
+            <h2 class="font-display font-700 m-0" style="font-size:1.2rem;">&#128275; Emergency Break-Glass</h2>
+            <p class="text-secondary text-sm mt-2">Use only in genuine emergencies where patient safety is at risk.</p>
+
+            <div class="divider"></div>
+
+            <div id="breakglass-countdown-block" class="text-center mb-6">
+                <div id="breakglass-countdown" class="font-display font-700 text-danger"
+                    style="font-size:3rem; line-height:1;">5</div>
+                <p class="text-muted text-xs mt-2">seconds before activation button enables</p>
+            </div>
+
+            <div class="input-group mb-4">
+                <div class="flex justify-between items-center w-full">
+                    <label class="input-label m-0">Justification (required)</label>
+                    <span id="bg-char-count" class="text-xs text-danger font-600">0 / 20 minimum</span>
+                </div>
+                <textarea id="breakglass-justification" class="input-field" rows="3"
+                    placeholder="Detailed clinical justification for bypassing standard access controls..."></textarea>
+            </div>
+
+            <div class="input-group mb-4">
+                <label class="input-label">Step-Up OTP</label>
+                <input type="text" id="breakglass-otp" class="input-field mono" placeholder="000000" maxlength="6">
+                <p class="text-muted text-xs mt-2">Demo: enter 000000 to bypass OTP</p>
+            </div>
+
+            <div class="flex gap-3 mt-6">
+                <button id="breakglass-confirm-btn" class="btn btn-breakglass w-full" onclick="confirmBreakGlass()"
+                    disabled style="opacity:0.4; cursor:not-allowed;">Activate Emergency Access</button>
+                <button class="btn btn-ghost" onclick="closeBreakGlassModal()">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 6. TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Application Logic -->
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
